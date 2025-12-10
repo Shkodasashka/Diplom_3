@@ -1,6 +1,7 @@
 import allure
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.wait import WebDriverWait
+from seletools.actions import drag_and_drop
 
 
 class BasePage:
@@ -24,16 +25,6 @@ class BasePage:
     def wait_and_find_element(self, locator):
         self.wait_element(locator)
         return self.driver.find_element(*locator)
-    
-    @allure.step('Скролл до элемента')
-    def scroll_to_element(self, locator):
-        element = self.wait_and_find_element(locator)
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", element)
-
-    @allure.step('Клик на скрытый элемент')
-    def click_on_hidden_element(self, locator):
-        element = self.wait_and_find_element(locator)
-        self.driver.execute_script("arguments[0].click();", element)
 
     @allure.step('Получить текст элемента')
     def get_text_of_element(self, locator):
@@ -44,10 +35,10 @@ class BasePage:
     def input_keys_in_field(self, locator, keys):
         return self.driver.find_element(*locator).send_keys(keys)
     
-    @allure.step("Получить текущий URL страницы")
-    def get_current_url(self):
-        return self.driver.current_url
-    
     @allure.step("Подождать пока элемент станет невидимым")
     def wait_for_element_hide(self, locator):
         return WebDriverWait(self.driver, timeout=10).until(EC.invisibility_of_element_located(locator))
+
+    @allure.step("Перетащить элемент")
+    def drag_and_drop_element(self, source, target):
+        drag_and_drop(self.driver, source, target)

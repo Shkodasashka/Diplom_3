@@ -55,3 +55,12 @@ class TestMainFunctionality:
         main_page.click_on_close_button_in_modal_window()
         assert main_page.wait_close_of_modal_window()
 
+    @allure.title('Проверка увеличения счетчика ингредиента при добавлении его в корзину')
+    @allure.description('Проверка увеличения счетчика в карточке ингредиента при добавлении его в корзину')
+    def test_rise_counter_of_ingredient_after_move_him_on_basket(self, driver):
+        main_page = MainPage(driver)
+        main_page.open_main_page()
+        main_page.wait_load_of_main_page()
+        main_page.wait_header_of_main_page()
+        main_page.move_sauce_on_basket()
+        assert main_page.get_number_of_counter_ingredient() == 1

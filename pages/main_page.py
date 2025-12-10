@@ -37,3 +37,14 @@ class MainPage(BasePage):
     @allure.step("Ожидание закрытия модального окна")
     def wait_close_of_modal_window(self):
         return self.wait_for_element_hide(MainPageLocators.MODAL_WINDOW)
+
+    @allure.step("Перетащить Соус Spicy-X в корзину")
+    def move_sauce_on_basket(self):
+        source = self.wait_and_find_element(MainPageLocators.SPICY_SAUCE)
+        target = self.wait_and_find_element(MainPageLocators.BASKET_PLACE)
+        self.drag_and_drop_element(source, target)
+
+    @allure.step("Получение цифры счетчика ингредиента")
+    def get_number_of_counter_ingredient(self):
+        number = self.get_text_of_element(MainPageLocators.INGREDIENT_COUNTER)
+        return int(number)
