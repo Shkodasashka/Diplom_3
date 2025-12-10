@@ -3,8 +3,7 @@ import pytest
 from pages.auth_page import AuthPage
 from pages.main_page import MainPage
 from pages.list_of_order_page import ListOfOrderPage
-from locators.main_page_locators import MainPageLocators
-from locators.list_of_order_page_locators import ListOfOrderPageLocators
+
 
 
 class TestMainFunctionality:
@@ -33,3 +32,13 @@ class TestMainFunctionality:
         list_of_order_page.open_list_of_order_page()
         list_of_order_page.wait_load_of_list_of_order_page()
         assert list_of_order_page.wait_header_of_list_of_order_page()
+
+    @allure.title('Проверка появления окна с деталями при клике на ингредиент')
+    @allure.description('Проверка открытия всплывающего окна с деталями ингредиента при клике на ингредиент')
+    def test_open_window_with_details_of_ingredients_after_click_on_ingredient(self, driver):
+        main_page = MainPage(driver)
+        main_page.open_main_page()
+        main_page.wait_load_of_main_page()
+        main_page.wait_header_of_main_page()
+        main_page.click_on_ingredient()
+        assert main_page.wait_modal_window_with_ingredient_of_main_page()
