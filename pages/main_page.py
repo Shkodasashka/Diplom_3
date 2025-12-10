@@ -29,3 +29,11 @@ class MainPage(BasePage):
     @allure.step('Ожидание появления модального окна с информацией об ингредиенте')
     def wait_modal_window_with_ingredient_of_main_page(self):
         return self.wait_element(MainPageLocators.MODAL_WINDOW)
+
+    @allure.step('Клик по крестику в модальном окне с информацией об ингредиенте')
+    def click_on_close_button_in_modal_window(self):
+        self.click_on_element(MainPageLocators.CLOSE_BUTTON_OF_MODAL_WINDOW)
+
+    @allure.step("Ожидание закрытия модального окна")
+    def wait_close_of_modal_window(self):
+        return self.wait_for_element_hide(MainPageLocators.MODAL_WINDOW)

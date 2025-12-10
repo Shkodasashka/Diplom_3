@@ -48,7 +48,6 @@ class BasePage:
     def get_current_url(self):
         return self.driver.current_url
     
-    @allure.step("Подождать пока элемент не станет невидимым")
+    @allure.step("Подождать пока элемент станет невидимым")
     def wait_for_element_hide(self, locator):
-        WebDriverWait(self.driver, timeout=10).until(EC.invisibility_of_element_located(locator))
-        return self.driver.find_element(*locator)
+        return WebDriverWait(self.driver, timeout=10).until(EC.invisibility_of_element_located(locator))

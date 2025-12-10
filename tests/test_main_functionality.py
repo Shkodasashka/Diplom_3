@@ -42,3 +42,16 @@ class TestMainFunctionality:
         main_page.wait_header_of_main_page()
         main_page.click_on_ingredient()
         assert main_page.wait_modal_window_with_ingredient_of_main_page()
+
+    @allure.title('Проверка закрытия всплывающего окна при клике по крестику')
+    @allure.description('Проверка закрытия всплывающего окна с деталями ингредиента при клике по крестику окна')
+    def test_close_window_with_details_of_ingredients_after_click_on_close_button(self, driver):
+        main_page = MainPage(driver)
+        main_page.open_main_page()
+        main_page.wait_load_of_main_page()
+        main_page.wait_header_of_main_page()
+        main_page.click_on_ingredient()
+        main_page.wait_modal_window_with_ingredient_of_main_page()
+        main_page.click_on_close_button_in_modal_window()
+        assert main_page.wait_close_of_modal_window()
+
