@@ -17,7 +17,7 @@ class MainPage(BasePage):
     @allure.step('Ожидание появления заголовка главной страницы')
     def wait_header_of_main_page(self):
         return self.wait_element(MainPageLocators.HEADER_TITLE)
-    
-    @allure.step('Получить текст заголовка страницы')
-    def get_text_of_header(self, locator):
-        return self.get_text_of_element(locator)
+
+    @allure.step('Клик на кнопку "Лента заказов" в шапке')
+    def click_on_list_of_order_in_header(self):
+        self.click_on_element(BasePageLocators.LIST_OF_ORDER_BUTTON)
