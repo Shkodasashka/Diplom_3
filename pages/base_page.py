@@ -30,7 +30,6 @@ class BasePage:
     def get_text_of_element(self, locator):
         return self.wait_element(locator).text
 
-
     @allure.step('Ввести значение в поле ввода')
     def input_keys_in_field(self, locator, keys):
         return self.driver.find_element(*locator).send_keys(keys)

@@ -4,7 +4,6 @@ from selenium import webdriver
 from curl import Url
 from pages.main_page import MainPage
 from pages.auth_page import AuthPage
-from locators.auth_page_locators import AuthPageLocators
 from helper import Createnewuser
 
 

@@ -1,6 +1,5 @@
 import allure
 import pytest
-from pages.auth_page import AuthPage
 from pages.main_page import MainPage
 from pages.list_of_order_page import ListOfOrderPage
 
