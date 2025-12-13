@@ -71,14 +71,23 @@ class MainPage(BasePage):
     def wait_close_of_modal_window_with_number_of_order(self):
         self.wait_for_element_hide(MainPageLocators.MODAL_WINDOW_OF_ORDER)
 
-    @allure.step('Ожидание появления номера заказа в модальном окне')
-    def wait_modal_number_of_order_in_modal_window(self):
+    @allure.step('Ожидание смены номера 9999 на номер созданного заказа')
+    def wait_number_of_order_in_modal_window(self):
+        self.wait_for_element_hide(MainPageLocators.START_NUMBER_OF_ORDER)
         return self.wait_element(MainPageLocators.NUMBER_OF_ORDER)
 
     @allure.step("Закрыть модальное окно успешного заказа")
     def close_order_success_modal(self):
         self.wait_load_of_main_page()
         self.wait_modal_window_with_number_of_order()
-        self.wait_modal_number_of_order_in_modal_window()
+        self.wait_number_of_order_in_modal_window()
         self.click_on_close_button_in_modal_window_number_of_order()
         self.wait_close_of_modal_window_with_number_of_order()
+
+    @allure.step('Получение номера заказа в модальном окне')
+    def get_number_of_order_in_modal_window(self):
+        self.wait_load_of_main_page()
+        self.wait_modal_window_with_number_of_order()
+        self.wait_number_of_order_in_modal_window()
+        number = self.get_text_of_element(MainPageLocators.NUMBER_OF_ORDER)
+        return int(number)

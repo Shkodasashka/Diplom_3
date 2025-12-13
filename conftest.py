@@ -42,20 +42,22 @@ def driver_main_page(request):
 
 @pytest.fixture(scope="function")
 def register_and_cleanup_user():
-        user_data = Createnewuser.create_new_user()
-        create_unique_user_request = requests.post(Url.create_user, json=user_data)
-        accessToken = create_unique_user_request.json()['accessToken']
-        assert create_unique_user_request.status_code == 200
-        assert accessToken is not None
-        yield user_data
-        delete_request = requests.delete(Url.delete_user,  headers = {"authorization": accessToken})
-        assert delete_request.status_code == 202
+    user_data = Createnewuser.create_new_user()
+    create_unique_user_request = requests.post(Url.create_user, json=user_data)
+    accessToken = create_unique_user_request.json()['accessToken']
+    assert create_unique_user_request.status_code == 200
+    assert accessToken is not None
+    yield user_data
+    delete_request = requests.delete(Url.delete_user,  headers = {"authorization": accessToken})
+    assert delete_request.status_code == 202
+
 
 @pytest.fixture(scope="function")
 def login_user(driver, register_and_cleanup_user):
     auth_page = AuthPage(driver)
     auth_page.open_auth_page()
     auth_page.wait_load_of_auth_page()
+    auth_page.wait_header_of_auth_page()
     auth_page.click_on_field_email()
     auth_page.input_email(register_and_cleanup_user)
     auth_page.click_on_field_password()

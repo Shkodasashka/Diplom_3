@@ -11,7 +11,8 @@ class MainPageLocators:
     MODAL_WINDOW = (By.XPATH, "//div[contains(@class,'Modal_modal__contentBox__sCy8X pt-10 pb-15')]") #модальное окно при клике на ингредиент
     CLOSE_BUTTON_OF_MODAL_WINDOW = (By.XPATH, "//div[contains(@class,'Modal_modal__contentBox__sCy8X pt-10 pb-15')]/following-sibling::button[@class='Modal_modal__close_modified__3V5XS Modal_modal__close__TnseK']")  #кнопка закрытия модального окна
     MODAL_WINDOW_OF_ORDER = (By.XPATH, "//div[contains(@class,'Modal_modal__contentBox__sCy8X pt-30 pb-30')]") #модальное окно с номером оформленного заказа
-    NUMBER_OF_ORDER = (By.XPATH, ".//h2[@class='Modal_modal__title_shadow__3ikwq Modal_modal__title__2L34m text text_type_digits-large mb-8']/parent::div") #номер созданного заказа в модальном окне
+    START_NUMBER_OF_ORDER = (By.XPATH, "//div[@class='Modal_modal__contentBox__sCy8X pt-30 pb-30']/h2[contains(text(),'9999')]") #стартовый номер-заглшука созданного заказа во время прогрузки модального окна
+    NUMBER_OF_ORDER = (By.XPATH, ".//h2[@class='Modal_modal__title_shadow__3ikwq Modal_modal__title__2L34m text text_type_digits-large mb-8']") #номер созданного заказа в модальном окне
     CLOSE_BUTTON_OF_MODAL_WINDOW_OF_ORDER = (By.XPATH, "//div[contains(@class,'Modal_modal__contentBox__sCy8X pt-30 pb-30')]/following-sibling::button[@class='Modal_modal__close_modified__3V5XS Modal_modal__close__TnseK']")  #кнопка закрытия модального окна с номером заказа
     BASKET_PLACE = (By.XPATH, "//div[@class='constructor-element constructor-element_pos_top']") #место в корзине для перетаскивания в нее ингредиентов
 

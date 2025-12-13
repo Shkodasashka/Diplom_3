@@ -16,7 +16,6 @@ class TestMainFunctionality:
         auth_page.wait_header_of_auth_page()
         auth_page.click_on_constructor_button_in_header()
         main_page = MainPage(driver)
-        main_page.open_main_page()
         main_page.wait_load_of_main_page()
         assert main_page.wait_header_of_main_page()
 
@@ -29,7 +28,6 @@ class TestMainFunctionality:
         main_page.wait_header_of_main_page()
         main_page.click_on_list_of_order_in_header()
         list_of_order_page = ListOfOrderPage(driver)
-        list_of_order_page.open_list_of_order_page()
         list_of_order_page.wait_load_of_list_of_order_page()
         assert list_of_order_page.wait_header_of_list_of_order_page()
 
